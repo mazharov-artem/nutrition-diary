@@ -9,37 +9,6 @@ type DayTotals = { calories: number; protein: number; fat: number; carbs: number
 const MONTHS_RU = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 const WEEKDAYS_RU = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
 
-// Временные данные только для визуальной проверки таблицы декабря 2026.
-// Реальные записи всегда имеют приоритет; значения не сохраняются в localStorage.
-const STATS_TEST_MONTH = '2026-12';
-const STATS_TEST_DAYS: Record<number, Omit<DayTotals, 'entries'>> = {
-  1: { calories: 1850, protein: 112.5, fat: 62.3, carbs: 190.8 },
-  2: { calories: 2375, protein: 145.2, fat: 78.4, carbs: 256.1 },
-  3: { calories: 1980, protein: 98.6, fat: 71.2, carbs: 218.4 },
-  5: { calories: 3200, protein: 184.7, fat: 108.5, carbs: 342.9 },
-  6: { calories: 1460, protein: 86.3, fat: 49.8, carbs: 151.6 },
-  7: { calories: 2745, protein: 163.1, fat: 92.7, carbs: 287.5 },
-  8: { calories: 2150, protein: 121.8, fat: 74.6, carbs: 231.2 },
-  10: { calories: 999, protein: 54.2, fat: 31.7, carbs: 128.9 },
-  11: { calories: 4100, protein: 220.4, fat: 142.8, carbs: 468.6 },
-  12: { calories: 1875, protein: 105.7, fat: 65.1, carbs: 201.3 },
-  13: { calories: 2560, protein: 151.6, fat: 88.2, carbs: 274.7 },
-  15: { calories: 2300, protein: 132.4, fat: 79.9, carbs: 245.6 },
-  16: { calories: 1725, protein: 94.8, fat: 58.6, carbs: 189.2 },
-  17: { calories: 2890, protein: 176.3, fat: 96.4, carbs: 298.1 },
-  18: { calories: 3450, protein: 201.8, fat: 119.7, carbs: 367.4 },
-  20: { calories: 2050, protein: 118.2, fat: 69.5, carbs: 219.8 },
-  21: { calories: 2250, protein: 137.9, fat: 76.3, carbs: 232.5 },
-  22: { calories: 1530, protein: 91.4, fat: 51.2, carbs: 163.7 },
-  23: { calories: 3015, protein: 190.6, fat: 104.3, carbs: 309.8 },
-  25: { calories: 2480, protein: 148.7, fat: 83.6, carbs: 267.2 },
-  26: { calories: 1910, protein: 109.5, fat: 66.8, carbs: 204.1 },
-  27: { calories: 2780, protein: 168.2, fat: 94.7, carbs: 291.6 },
-  28: { calories: 1640, protein: 93.6, fat: 55.4, carbs: 178.3 },
-  30: { calories: 2325, protein: 139.8, fat: 81.2, carbs: 239.5 },
-  31: { calories: 3575, protein: 214.6, fat: 126.9, carbs: 382.7 },
-};
-
 function StatsChevronIcon({ direction }: { direction: 'left' | 'right' }) {
   const path = direction === 'left' ? 'M12.5 4.5 7 10l5.5 5.5' : 'M7.5 4.5 13 10l-5.5 5.5';
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d={path} /></svg>;
@@ -234,10 +203,9 @@ export default function StatisticsPage({ dailyEntries }: StatisticsPageProps) {
     const date = new Date(year, month, index + 1, 12);
     const key = dateKey(date);
     const entries = dailyEntries[key] ?? [];
-    const testTotals = currentMonthKey === STATS_TEST_MONTH ? STATS_TEST_DAYS[index + 1] : undefined;
-    const totals = entries.length ? summarize(entries) : testTotals ? { ...testTotals, entries: [] } : null;
+    const totals = entries.length ? summarize(entries) : null;
     return { key, date, dayNumber: index + 1, weekday: WEEKDAYS_RU[(date.getDay() + 6) % 7], isWeekend: date.getDay() === 0 || date.getDay() === 6, isToday: key === todayKey, totals };
-  }), [currentMonthKey, dailyEntries, daysInMonth, month, todayKey, year]);
+  }), [dailyEntries, daysInMonth, month, todayKey, year]);
 
   function shiftMonth(direction: number) {
     setVisibleMonth((previous) => new Date(previous.getFullYear(), previous.getMonth() + direction, 1));

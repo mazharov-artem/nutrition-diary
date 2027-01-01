@@ -723,10 +723,6 @@
   padding-bottom: 0;
 }
 
-.summary-panel::before {
-  display: none;
-}
-
 .summary-heading {
   position: relative;
   z-index: 15;
@@ -1050,8 +1046,6 @@
   color: #dce3f4;
   background: rgba(13, 18, 29, 0.48);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
-  opacity: 1;
-  cursor: default;
 }
 
 .quantity-button svg {
@@ -1162,9 +1156,10 @@
 
   .app-header {
     grid-template-columns: 1fr auto;
-    flex-basis: 62px;
-    min-height: 62px;
+    flex-basis: 105px;
+    min-height: 105px;
     padding-inline: 16px;
+    padding-top: 8px;
   }
 
   .brand {
@@ -1176,13 +1171,9 @@
     grid-row: 2;
     justify-self: stretch;
     justify-content: center;
+    gap: 2px;
+    padding: 3px;
     margin: 0 0 8px;
-  }
-
-  .app-header {
-    min-height: 105px;
-    flex-basis: 105px;
-    padding-top: 8px;
   }
 
   .profile-area {
@@ -1192,11 +1183,6 @@
 
   .profile-name {
     display: none;
-  }
-
-  .main-nav {
-    gap: 2px;
-    padding: 3px;
   }
 
   .nav-link {
@@ -1324,10 +1310,6 @@
     padding: 8px 15px;
   }
 
-  .panel::before {
-    display: none;
-  }
-
   .panel-heading h2 {
     font-size: 15px;
   }
@@ -1408,7 +1390,7 @@
   }
 
   .nutrition-row {
-    gap: 3px;
+    gap: 4px;
     padding-top: 4px;
   }
 
@@ -1419,10 +1401,6 @@
   .dish-calories small,
   .dish-portion {
     font-size: 15.67px;
-  }
-
-  .nutrition-row {
-    gap: 4px;
   }
 
   .nutrition-row span {
@@ -1554,24 +1532,11 @@
 }
 
 
-/* Interactive diary preview controls */
 .main-nav .nav-link {
   appearance: none;
   background: transparent;
   cursor: pointer;
   font-family: inherit;
-}
-
-
-.main-nav .nav-link:hover {
-  color: var(--text);
-  background: var(--accent-soft);
-}
-
-.main-nav .nav-link.is-active {
-  color: var(--accent-light);
-  border-color: var(--accent-border);
-  background: var(--accent-soft-strong);
 }
 
 .profile-area {
@@ -2059,11 +2024,6 @@
 }
 
 @media (max-width: 390px) {
-  .dish-form-fields {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-
   .dish-entry-form {
     gap: 10px;
     padding: 10px;

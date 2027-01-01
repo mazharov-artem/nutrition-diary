@@ -23,6 +23,9 @@
   --cyan: #75cfe1;
   --green: #83d6ae;
   --red: #e58b9b;
+  --danger: #e58b9b;
+  --danger-border: rgba(229, 139, 155, 0.38);
+  --danger-soft: rgba(116, 48, 65, 0.18);
 
   /* Единая фиолетовая акцентная палитра интерфейса. */
   --accent-hue: 258;
